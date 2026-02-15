@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Tracker - AI Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i> TaskFlow
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">AI Tracker</a>
+                <a href="annotation_stats.html" class="nav-link">Annotation Stats</a>
+                <a href="model_tracker.html" class="nav-link active">Model Tracker</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 3rem;">
+
+        <header style="margin-bottom: 3rem; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <h1>Model Performance Tracker</h1>
+                <p style="color: var(--text-secondary);">Monitor key performance metrics for all active models.</p>
+            </div>
+            <button class="btn-primary" id="addModelBtn">
+                <i class="fa-solid fa-plus"></i> Add Model
+            </button>
+        </header>
+
+        <!-- Model Table -->
+        <div class="table-container">
+            <table class="task-table" id="modelTable">
+                <thead>
+                    <tr>
+                        <th>Model Name</th>
+                        <th>
+                            <select id="filterOwner" class="header-select">
+                                <option value="all">Owner</option>
+                            </select>
+                        </th>
+                        <th>
+                            <select id="filterPathology" class="header-select">
+                                <option value="all">Pathology</option>
+                            </select>
+                        </th>
+                        <th>Overview</th>
+                        <th>Attachment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add Model Modal -->
+    <div class="modal" id="addModelModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Model</h2>
+                <span class="close-modal" id="closeModelModal">&times;</span>
+            </div>
+            <form id="addModelForm">
+                <div class="form-group">
+                    <label>Model Name</label>
+                    <input type="text" id="modelNameInput" required placeholder="e.g., Chest X-Ray V2">
+                </div>
+                <div class="form-group">
+                    <label>Owner</label>
+                    <input type="text" id="modelOwnerInput" required placeholder="e.g., Alice Smith">
+                </div>
+                <div class="form-group">
+                    <label>Pathology</label>
+                    <input type="text" id="modelPathologyInput" required placeholder="e.g., Pneumonia">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Accuracy (%)</label>
+                        <input type="text" id="modelAccInput" style="width:100%" required placeholder="0-100">
+                    </div>
+                    <div class="form-group">
+                        <label>Precision (%)</label>
+                        <input type="text" id="modelPrecInput" style="width:100%" required placeholder="0-100">
+                    </div>
+                    <div class="form-group">
+                        <label>Recall (%)</label>
+                        <input type="text" id="modelRecallInput" style="width:100%" required placeholder="0-100">
+                    </div>
+                </div>
+
+                <div class="file-upload-wrapper">
+                    <label for="modelFile" class="file-upload-label">
+                        <i class="fa-solid fa-paperclip"></i> Attach Report
+                    </label>
+                    <input type="file" id="modelFile">
+                    <span id="modelFileName" class="hint">No file chosen</span>
+                </div>
+
+                <button type="submit" class="btn-submit">Add Model</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 AI TaskFlow. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script src="model_tracker.js"></script>
+</body>
+
+</html>

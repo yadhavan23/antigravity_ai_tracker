@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Task Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i> TaskFlow
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">AI Tracker</a>
+                <a href="annotation_stats.html" class="nav-link">Annotation Stats</a>
+                <a href="model_tracker.html" class="nav-link">Model Tracker</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>AI Tracker</h1>
+            <p>Tracking excellence in Data Annotation, Model Validation, and Curation.</p>
+        </div>
+    </header>
+
+    <!-- Task Dashboard -->
+    <main class="container">
+        <!-- Stats & Date Filter Row -->
+        <div class="dashboard-controls">
+            <div class="stats-row">
+                <div class="stat-card">
+                    <h3>Total</h3>
+                    <span id="totalTasks">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <span id="pendingTasks">0</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <span id="completedTasks">0</span>
+                </div>
+            </div>
+
+            <div class="controls-right">
+                <button id="addTaskBtn" class="btn-primary">
+                    <i class="fa-solid fa-plus"></i> Add New Task
+                </button>
+
+                <div class="date-filter-container">
+                    <label><i class="fa-regular fa-calendar"></i> Date Range</label>
+                    <div class="date-inputs">
+                        <input type="date" id="dateStart" placeholder="Start Date">
+                        <span class="date-separator">to</span>
+                        <input type="date" id="dateEnd" placeholder="End Date">
+                        <button id="clearDateBtn" class="btn-icon" title="Clear Dates"><i
+                                class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task Table -->
+        <div class="table-container glass-panel">
+            <table class="task-table">
+                <thead>
+                    <tr>
+                        <th style="width: 15%;">User</th>
+                        <th style="width: 20%;">Task Name</th>
+                        <th style="width: 20%;">Description</th>
+                        <th style="width: 15%;">
+                            <select id="filterType" class="header-select">
+                                <option value="all">All Types</option>
+                                <option value="annotation">Annotation</option>
+                                <option value="validation">Validation</option>
+                                <option value="prompt-curation">Prompt Curation</option>
+                                <option value="data-curation">Data Curation</option>
+                            </select>
+                        </th>
+                        <th style="width: 10%;">Time</th>
+                        <th style="width: 10%;">
+                            <select id="filterStatus" class="header-select">
+                                <option value="all">All Statuses</option>
+                                <option value="pending">Pending</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </th>
+                        <th style="width: 10%;">Attachment</th>
+                    </tr>
+                </thead>
+                <tbody id="taskTableBody">
+                    <!-- Rows injected via JS -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Add New Task</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="taskUser">Assigned User</label>
+                    <input type="text" id="taskUser" placeholder="e.g., Alex Johnson" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskName">Task Name</label>
+                    <input type="text" id="taskName" placeholder="e.g., Dataset Cleanup Phase 1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDesc">Description</label>
+                    <input type="text" id="taskDesc" placeholder="Brief details about the task" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskType">Task Type</label>
+                    <select id="taskType" required>
+                        <option value="annotation">Data Annotation</option>
+                        <option value="validation">Model Validation</option>
+                        <option value="prompt-curation">Prompt Curation</option>
+                        <option value="data-curation">Data Curation</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskStatus">Status</label>
+                    <select id="taskStatus" required>
+                        <option value="pending">Pending</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskAttachment">Attachment (Proof of Work)</label>
+                    <div class="file-upload-wrapper">
+                        <label for="taskAttachment" class="file-upload-label">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Choose File
+                        </label>
+                        <input type="file" id="taskAttachment" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg">
+                        <span id="fileName">No file chosen</span>
+                    </div>
+                    <small class="hint">Uploaded files are simulated to save to local DB / Drive.</small>
+                </div>
+
+                <button type="submit" class="btn-submit">Save Task</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Team TaskFlow. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

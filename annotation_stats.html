@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annotation Stats - TaskFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .domain-section {
+            margin-bottom: 4rem;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .filter-header-input {
+            width: 100%;
+            background: transparent;
+            border: 1px solid transparent;
+            border-bottom: 1px solid var(--card-border);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            padding: 4px;
+            transition: var(--transition);
+        }
+
+        .filter-header-input:focus {
+            outline: none;
+            border-bottom-color: var(--accent);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .filter-header-input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.6;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1" style="top: 20%; left: -5%;"></div>
+        <div class="globe globe-2" style="bottom: 10%; right: -5%;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i> TaskFlow
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">AI Tracker</a>
+                <a href="annotation_stats.html" class="nav-link active">Annotation Stats</a>
+                <a href="model_tracker.html" class="nav-link">Model Tracker</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 3rem;">
+
+        <header style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <h1>Project Statistics</h1>
+                <p style="color: var(--text-secondary);">Detailed breakdown by anatomy project.</p>
+            </div>
+
+            <div class="filter-group">
+                <label for="studyFilter"
+                    style="display: block; margin-bottom: 5px; color: var(--text-secondary); font-size: 0.8rem;">Select
+                    Study</label>
+                <select id="studyFilter"
+                    style="min-width: 200px; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); border-radius: 8px; color: white;">
+                    <option value="all">All Studies</option>
+                    <option value="chest">Chest</option>
+                    <option value="spine">Spine</option>
+                    <option value="knee">Knee</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Use a single table for all domains -->
+        <section class="domain-section">
+            <div class="table-container glass-panel">
+                <table class="task-table" id="statsTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">User <br><input type="text" class="filter-header-input"
+                                    data-col="user" placeholder="Filter user..."></th>
+                            <th style="width: 15%;">Study</th>
+                            <th style="width: 25%;">Project <br><input type="text" class="filter-header-input"
+                                    data-col="project" placeholder="Filter project..."></th>
+                            <th style="width: 20%;">Annotation Count <br><input type="number"
+                                    class="filter-header-input" data-col="annCount" placeholder="Min count..."></th>
+                            <th style="width: 20%;">Validation Count <br><input type="number"
+                                    class="filter-header-input" data-col="valCount" placeholder="Min count..."></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Team TaskFlow. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script src="stats.js"></script>
+</body>
+
+</html>
